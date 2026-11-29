@@ -5,58 +5,130 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>LEMBO — Da imagem ao desenho técnico profissional</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
-body{background:#0a1628;color:#fff;line-height:1.6}
-header{padding:80px 20px;text-align:center;background:linear-gradient(180deg,#0a1628,#122a4d)}
-h1{font-size:42px;line-height:1.1}
-h1 span{color:#3bb0ff}
-p.sub{font-size:19px;color:#cbd5e1;max-width:750px;margin:20px auto}
-.btn{display:inline-block;background:#3bb0ff;color:#0a1628;padding:14px 28px;border-radius:10px;font-weight:bold;text-decoration:none;margin-top:20px}
-section{max-width:900px;margin:auto;padding:50px 20px}
-h2{font-size:28px;margin-bottom:15px;color:#3bb0ff}
-.card{background:#122a4d;padding:20px;border-radius:12px;margin:12px 0}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
-@media(max-width:600px){.grid{grid-template-columns:1fr}h1{font-size:32px}}
-footer{text-align:center;padding:30px;color:#94a3b8;font-size:14px}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Inter,Arial,Helvetica,sans-serif}
+:root{--blue:#2ea5ff;--dark:#071426;--card:#0f2547;--light:#cbd5e1}
+body{background:#071426;color:#fff;line-height:1.6;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+
+/* MENU */
+nav{max-width:1100px;margin:auto;padding:20px;display:flex;justify-content:space-between;align-items:center}
+nav .brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:2px;font-size:20px}
+nav .brand img{height:38px;background:#fff;padding:4px 8px;border-radius:8px}
+nav .links{display:flex;gap:20px;font-size:14px;color:var(--light)}
+@media(max-width:600px){nav .links{display:none}}
+
+/* HERO */
+header{padding:30px 20px 70px;text-align:center;background:
+radial-gradient(circle at 50% 0%, #143a6b 0%, #071426 65%),
+repeating-linear-gradient(0deg, rgba(255,255,255,.04) 0 1px, transparent 1px 40px),
+repeating-linear-gradient(90deg, rgba(255,255,255,.04) 0 1px, transparent 1px 40px)}
+.logo-box{background:#fff;display:inline-block;padding:18px 28px;border-radius:22px;box-shadow:0 15px 40px rgba(0,0,0,.4);margin-bottom:22px}
+.logo-box img{width:240px;max-width:80vw;display:block}
+.badge{display:inline-block;background:rgba(46,165,255,.15);border:1px solid #2ea5ff;color:#7cc7ff;padding:6px 14px;border-radius:100px;font-size:12px;font-weight:700;letter-spacing:1px;margin-bottom:18px}
+h1{font-size:48px;line-height:1.05;letter-spacing:-1px}
+h1 span{color:var(--blue)}
+p.sub{font-size:19px;color:#dbe7f5;max-width:720px;margin:18px auto 0}
+.btns{margin-top:28px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{background:#2ea5ff;color:#071426;padding:14px 28px;border-radius:12px;font-weight:800}
+.btn2{background:transparent;color:#fff;border:1px solid #3a5a84;padding:14px 28px;border-radius:12px;font-weight:700}
+.stats{max-width:850px;margin:45px auto 0;display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.stat{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);padding:16px;border-radius:14px}
+.stat b{font-size:22px;display:block}
+.stat span{font-size:13px;color:var(--light)}
+
+/* SEÇÕES */
+section{max-width:1000px;margin:auto;padding:60px 20px}
+h2{font-size:32px;margin-bottom:12px}
+h2 span{color:var(--blue)}
+.lead{color:var(--light);font-size:17px;max-width:800px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:25px}
+.card{background:var(--card);border:1px solid #1e3a62;padding:22px;border-radius:16px}
+.card .icon{font-size:28px;margin-bottom:10px}
+.card b{font-size:18px}
+.card p{color:var(--light);font-size:15px;margin-top:6px}
+.wide{grid-column:span 2}
+.check{list-style:none;margin-top:18px}
+.check li{padding:10px 0;border-bottom:1px solid #1e3a62;font-size:16px}
+.check li:before{content:"✔ ";color:#2ea5ff;font-weight:900}
+.pill{display:inline-block;background:#0a2a52;border:1px solid #1e3a62;padding:8px 14px;border-radius:100px;font-size:13px;margin:4px 4px 0 0;color:var(--light)}
+.cta{background:linear-gradient(90deg,#2ea5ff,#0ea5e9);border-radius:20px;padding:40px 25px;text-align:center}
+.cta h2{color:#071426}
+.cta p{color:#0a2a52;font-weight:600}
+.cta .btn{background:#071426;color:#fff;margin-top:20px;display:inline-block}
+footer{text-align:center;padding:30px 20px;color:#7d93b2;font-size:13px;border-top:1px solid #1e3a62}
+@media(max-width:600px){h1{font-size:34px}.grid{grid-template-columns:1fr}.wide{grid-column:span 1}.stats{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
+
+<nav>
+<div class="brand"><img src="logo.png" alt="LEMBO"> LEMBO</div>
+<div class="links"><a href="#como">Como funciona</a><a href="#modulos">Módulos</a><a href="#entrega">Entrega</a></div>
+</nav>
+
 <header>
-<h1>LEMBO<br><span>Da imagem ao desenho técnico profissional.</span></h1>
+<div class="logo-box"><img src="logo.png" alt="Logotipo LEMBO"></div><br>
+<div class="badge">HACK BRASIL 2026 • VISUAL TO ENGINEERING</div>
+<h1>Da imagem ao<br><span>desenho técnico profissional.</span></h1>
 <p class="sub">Converta foto, esboço ou imagem de produto industrial em prancha técnica 2D editável, com vistas, medidas e guia visual de montagem passo a passo.</p>
-<a class="btn" href="https://lembo-visual-to-engeeniring.lovable.app" target="_blank">Testar o LEMBO agora</a>
+<div class="btns">
+<a class="btn" href="https://lembo-visual-to-engeeniring.lovable.app" target="_blank">Testar o LEMBO agora →</a>
+<a class="btn2" href="#como">Ver como funciona</a>
+</div>
+<div class="stats">
+<div class="stat"><b>2D Profissional</b><span>Prancha pronta para produção</span></div>
+<div class="stat"><b>3 Vistas</b><span>Frontal • Lateral • Superior</span></div>
+<div class="stat"><b>100% Editável</b><span>Medidas e nomes das peças</span></div>
+</div>
 </header>
 
 <section>
-<h2>O que é o LEMBO?</h2>
-<p>O LEMBO é uma plataforma que recebe a imagem de um móvel industrial, um esboço ou até mesmo uma imagem de um tanque industrial, desmonta a imagem recebida e a transforma em uma prancha profissional: desenho 2D e desenho técnico mecânico.</p>
-<p style="margin-top:12px">Sem instruções de fabricação. Apenas um guia de passo a passo visual, identificando cada componente no lugar onde ele deve ser encaixado.</p>
+<h2>O que é o <span>LEMBO?</span></h2>
+<p class="lead">O LEMBO é uma plataforma que recebe a imagem de um móvel industrial, um esboço ou até mesmo uma imagem de um tanque industrial, desmonta a imagem recebida e a transforma em uma prancha profissional: desenho 2D e desenho técnico mecânico.</p>
+<p class="lead" style="margin-top:14px">Sem instruções de fabricação. Apenas um guia de passo a passo visual, identificando cada componente no lugar onde ele deve ser encaixado.</p>
+<div style="margin-top:18px"><span class="pill">Móveis Industriais</span><span class="pill">Tanques Industriais</span><span class="pill">Estruturas Metálicas</span><span class="pill">Projetos sob medida</span></div>
 </section>
 
-<section>
-<h2>Como funciona</h2>
+<section id="como">
+<h2>Como <span>funciona</span></h2>
 <div class="grid">
-<div class="card"><b>1. Envie a imagem</b><br>Foto, esboço ou render do produto.</div>
-<div class="card"><b>2. A IA desmonta</b><br>Identifica cada componente e proporção.</div>
-<div class="card"><b>3. Gere a prancha</b><br>Desenho 2D com vistas e medidas.</div>
-<div class="card"><b>4. Monte com o guia</b><br>Cada peça no lugar exato de encaixe.</div>
+<div class="card"><div class="icon">📤</div><b>1. Envie a imagem</b><p>Foto, esboço ou render do produto. Pode ser do celular mesmo.</p></div>
+<div class="card"><div class="icon">🧠</div><b>2. A IA desmonta</b><p>Identifica cada componente, proporção e encaixe.</p></div>
+<div class="card"><div class="icon">📐</div><b>3. Gere a prancha</b><p>Desenho 2D com vistas, cotas e lista de peças.</p></div>
+<div class="card"><div class="icon">🧩</div><b>4. Monte com o guia</b><p>Cada peça no lugar exato de encaixe, passo a passo visual.</p></div>
 </div>
 </section>
 
-<section>
-<h2>2 Módulos</h2>
-<div class="card"><b>Automático</b><br>A IA interpreta a imagem e gera a prancha completa sozinha.</div>
-<div class="card"><b>Assistido</b><br>Você revisa e valida. Todas as medidas e os nomes de cada peça são editáveis antes de finalizar.</div>
+<section id="modulos">
+<h2>2 Módulos, <span>você escolhe</span></h2>
+<div class="grid">
+<div class="card"><div class="icon">⚡</div><b>Automático</b><p>A IA interpreta a imagem e gera a prancha completa sozinha. Rápido para orçar e validar ideia.</p></div>
+<div class="card"><div class="icon">✏️</div><b>Assistido</b><p>Você revisa e valida. Todas as medidas e os nomes de cada peça são editáveis antes de finalizar.</p></div>
+</div>
+</section>
+
+<section id="entrega">
+<h2>O que a prancha <span>entrega</span></h2>
+<ul class="check">
+<li>Desenho técnico 2D profissional</li>
+<li>Vistas frontal, lateral e superior</li>
+<li>Medidas e cotas por peça</li>
+<li>Lista de peças editável</li>
+<li>Guia visual de montagem passo a passo</li>
+</ul>
 </section>
 
 <section>
-<h2>O que a prancha entrega</h2>
-<p>✔ Desenho técnico 2D profissional<br>✔ Vistas frontal, lateral e superior<br>✔ Medidas e cotas por peça<br>✔ Lista de peças editável<br>✔ Guia visual de montagem passo a passo</p>
+<h2>Para quem <span>é</span></h2>
+<p class="lead">Marcenarias, serralherias industriais, engenheiros, projetistas e fabricantes de móveis e tanques industriais que precisam transformar ideia em produção sem perder tempo redesenhando.</p>
 </section>
 
 <section>
-<h2>Para quem é</h2>
-<p>Marcenarias, serralherias industriais, engenheiros, projetistas e fabricantes de móveis e tanques industriais.</p>
+<div class="cta">
+<h2>Pronto para testar?</h2>
+<p>Envie uma imagem e veja sua prancha técnica ser gerada.</p>
+<a class="btn" href="https://lembo-visual-to-engeeniring.lovable.app" target="_blank">Abrir o LEMBO agora</a>
+</div>
 </section>
 
 <footer>LEMBO — Hack Brasil 2026<br>Da imagem ao desenho técnico profissional.</footer>
