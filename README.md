@@ -178,7 +178,7 @@ O desenvolvimento encontra-se concentrado no aperfeiçoamento da qualidade dos d
 10. Links do projeto
 
 - Aplicação: https://lembo-visual-to-engeeniring.lovable.app
-- Landing page: https://eduardokialanda11-boop.github.io/Lembo-Visual-to-engineering/
+- Landing page: https://eduardokialanda11-boop.github.io/Lembo-Visual-to-engineeting/
 
 11. Desenvolvimento
 
